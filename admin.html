@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Agenda MLSx Rabat</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/logomark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F2D100;--k:#0B0B0B;--card:#151515;--line:#2c2c2c;--mut:#a3a3a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:#fff;font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:Poppins,sans-serif;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1e1e1e}
+header .wrap{display:flex;align-items:center;gap:14px;height:64px}
+header img{height:34px}
+header h1{font-size:18px;font-weight:800}
+header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+button,.b{font:inherit;font-weight:700;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#1b1b1b;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.b:hover{border-color:#555}
+.pri{background:var(--y);color:var(--k);border-color:var(--y)}
+.pri:disabled{opacity:.5;cursor:wait}
+.ghost{background:transparent}
+.del{color:#ff8a80}
+input,select,textarea{font:inherit;font-size:16px;color:#fff;background:#0f0f0f;border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--y);outline-offset:1px;border-color:var(--y)}
+textarea{resize:vertical;min-height:44px}
+label{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0}
+.row{display:grid;grid-template-columns:92px 92px minmax(0,1.3fr) minmax(0,2fr) 120px 140px 80px;gap:10px;align-items:start;padding:12px 0;border-top:1px solid #222}
+.row:first-of-type{border-top:0}
+.row .acts{display:flex;flex-direction:column;gap:6px}
+.row .acts button{min-height:34px;padding:0 10px;justify-content:center}
+.row.cur{background:linear-gradient(90deg,rgba(242,209,0,.10),transparent);border-radius:12px}
+@media(max-width:980px){.row{grid-template-columns:1fr 1fr}.row .wide{grid-column:1/-1}.row .acts{flex-direction:row;grid-column:1/-1}}
+.top2{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.top2>div{flex:1;min-width:200px}
+.msg{min-height:22px;font-weight:600}
+.ok{color:#9fe0b0}.err{color:#ff8a80}
+.login{max-width:420px;margin:12vh auto;text-align:center}
+.login img{height:60px;margin:0 auto 18px;display:block}
+.login p{color:var(--mut)}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+.badge{font:700 11px Inter;padding:4px 8px;border-radius:999px;background:#222;color:#ccc}
+.badge.live{background:rgba(159,224,176,.15);color:#9fe0b0}
+.badge.static{background:rgba(255,138,128,.15);color:#ff8a80}
+</style>
+</head>
+<body>
+<div id="login" class="wrap login">
+  <img src="/assets/logo-mlsx-rabat.svg" alt="MLSx Rabat">
+  <h1>Admin agenda</h1>
+  <p>Entre le mot de passe pour modifier le programme en direct.</p>
+  <form id="lf"><input id="pw" type="password" autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe"><br><br><button class="pri" style="width:100%;justify-content:center">Entrer</button></form>
+  <p class="msg err" id="lmsg"></p>
+</div>
+
+<div id="app" hidden>
+<header><div class="wrap">
+  <img src="/assets/logomark.svg" alt=""><h1>Agenda live · Admin</h1><span class="badge" id="store">…</span>
+  <div class="sp"><a class="b ghost" href="/" target="_blank" rel="noopener">Voir le site ↗</a><button class="pri" id="save">Enregistrer</button></div>
+</div></header>
+<main class="wrap">
+  <p class="msg" id="msg" aria-live="polite"></p>
+
+  <div class="box">
+    <div class="top2">
+      <div><label for="ann">Annonce en bandeau (vide = cachée)</label><input id="ann" maxlength="280" placeholder="Ex : la plénière démarre avec 10 min de retard"></div>
+    </div>
+    <p class="hint">L’annonce s’affiche en jaune en haut du site, pour tout le monde, quelques secondes après l’enregistrement.</p>
+  </div>
+
+  <div class="box">
+    <div class="top2">
+      <div><label for="shiftFrom">Décaler à partir de</label><select id="shiftFrom"></select></div>
+      <div style="max-width:140px"><label for="shiftMin">Minutes (+ / −)</label><input id="shiftMin" type="number" value="5" step="5"></div>
+      <button id="shift">Décaler les horaires</button>
+      <button id="sort" class="ghost">Trier par heure</button>
+    </div>
+    <p class="hint">Pratique si on prend du retard : décale cette session et toutes les suivantes. Pense à enregistrer ensuite.</p>
+  </div>
+
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px"><h2 style="font-size:20px">Sessions</h2><button id="add">+ Ajouter une session</button></div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="box">
+    <h2 style="font-size:20px;margin-bottom:10px">Parties</h2>
+    <div id="parts" class="top2"></div>
+  </div>
+  <p class="hint" style="margin-bottom:40px">Astuce : pour tester l’affichage “en cours” à une heure donnée, ouvre <a href="/?t=14:30" target="_blank" style="color:var(--y)">/?t=14:30</a>.</p>
+</main>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK = {'':'—', hachoumy:'Kamal Hachoumy', abkari:'Salah Eddine Abkari', boushaba:'Ismail Boushaba', attouch:'Hicham Attouch'};
+const TYPES = {act:'Programme', brk:'Pause', off:'Officiel', spk:'Keynote'};
+const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+let D = null, pw = '', dirty = false;
+try { pw = sessionStorage.getItem('mlsx-admin') || ''; } catch (e) {}
+
+function msg(t, ok) { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (ok === true ? 'ok' : ok === false ? 'err' : ''); }
+function mark() { dirty = true; msg('Modifications non enregistrées.'); }
+
+async function fetchData() {
+  const r = await fetch('/api/agenda', {cache:'no-store'});
+  if (!r.ok) throw new Error('API ' + r.status);
+  return r.json();
+}
+
+function render() {
+  $('ann').value = D.announcement || '';
+  const st = $('store'); st.textContent = D.storage === 'live' ? 'Stockage live actif' : 'Stockage non configuré'; st.className = 'badge ' + (D.storage === 'live' ? 'live' : 'static');
+  const partOpts = p => (D.parts || []).map(x => `<option value="${x.id}"${x.id === p ? ' selected' : ''}>${esc(x.title || 'Partie ' + x.id)}</option>`).join('');
+  $('rows').innerHTML = D.sessions.map((s, i) => `
+    <div class="row" data-i="${i}">
+      <div><label>Début</label><input type="time" data-k="start" value="${esc(s.start)}"></div>
+      <div><label>Fin</label><input type="time" data-k="end" value="${esc(s.end)}"></div>
+      <div class="wide"><label>Titre</label><input data-k="title" value="${esc(s.title)}" maxlength="160"></div>
+      <div class="wide"><label>Description</label><textarea data-k="desc" rows="2" maxlength="400">${esc(s.desc)}</textarea></div>
+      <div><label>Type</label><select data-k="type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}"${k === s.type ? ' selected' : ''}>${v}</option>`).join('')}</select>
+        <label style="margin-top:8px">Partie</label><select data-k="part">${partOpts(s.part || 1)}</select></div>
+      <div><label>Speaker</label><select data-k="speaker">${Object.entries(SPK).map(([k, v]) => `<option value="${k}"${k === (s.speaker || '') ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="acts"><button data-a="up" aria-label="Monter">↑</button><button data-a="down" aria-label="Descendre">↓</button><button data-a="del" class="del" aria-label="Supprimer">✕</button></div>
+    </div>`).join('');
+  $('shiftFrom').innerHTML = D.sessions.map((s, i) => `<option value="${i}">${esc(s.start)} · ${esc(s.title)}</option>`).join('');
+  $('parts').innerHTML = (D.parts || []).map((p, i) => `<div><label>Partie ${p.id}</label><input data-p="${i}" value="${esc(p.title)}" maxlength="120"></div>`).join('');
+}
+
+$('rows').addEventListener('input', e => {
+  const row = e.target.closest('.row'); if (!row || !e.target.dataset.k) return;
+  const s = D.sessions[+row.dataset.i], k = e.target.dataset.k;
+  s[k] = k === 'part' ? Number(e.target.value) : e.target.value; mark();
+});
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const i = +b.closest('.row').dataset.i, S = D.sessions;
+  if (b.dataset.a === 'up' && i > 0) [S[i - 1], S[i]] = [S[i], S[i - 1]];
+  if (b.dataset.a === 'down' && i < S.length - 1) [S[i + 1], S[i]] = [S[i], S[i + 1]];
+  if (b.dataset.a === 'del') { const t = S[i].title; S.splice(i, 1); msg(`« ${t} » supprimée. Enregistre pour confirmer.`); }
+  dirty = true; render();
+});
+$('parts').addEventListener('input', e => { const i = e.target.dataset.p; if (i == null) return; D.parts[+i].title = e.target.value; mark(); });
+$('ann').addEventListener('input', e => { D.announcement = e.target.value; mark(); });
+$('add').addEventListener('click', () => {
+  const last = D.sessions[D.sessions.length - 1];
+  const st = last ? last.end : '12:00';
+  D.sessions.push({id:'s' + Date.now(), part: last ? last.part : 1, start: st, end: hhmm(mins(st) + 15), type:'act', title:'Nouvelle session', desc:'', speaker:''});
+  render(); mark(); $('rows').lastElementChild.querySelector('[data-k=title]').focus();
+});
+$('shift').addEventListener('click', () => {
+  const from = +$('shiftFrom').value, d = parseInt($('shiftMin').value, 10) || 0; if (!d) return;
+  D.sessions.forEach((s, i) => { if (i >= from) { s.start = hhmm(mins(s.start) + d); s.end = hhmm(mins(s.end) + d); } });
+  render(); mark(); msg(`Horaires décalés de ${d > 0 ? '+' : ''}${d} min à partir de « ${D.sessions[from].title} ». Enregistre pour publier.`);
+});
+$('sort').addEventListener('click', () => { D.sessions.sort((a, b) => mins(a.start) - mins(b.start)); render(); mark(); });
+
+$('save').addEventListener('click', async () => {
+  const bad = D.sessions.findIndex(s => !/^\d\d:\d\d$/.test(s.start) || !/^\d\d:\d\d$/.test(s.end) || mins(s.end) <= mins(s.start));
+  if (bad >= 0) { msg(`Ligne ${bad + 1} : vérifie les heures (la fin doit être après le début).`, false); return; }
+  $('save').disabled = true; msg('Enregistrement…');
+  try {
+    const {storage, ...body} = D;
+    const r = await fetch('/api/agenda', {method:'POST', headers:{'Content-Type':'application/json', 'x-admin-password': pw}, body: JSON.stringify(body)});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { if (r.status === 401) { logout(); $('lmsg').textContent = j.error || 'Mot de passe incorrect.'; } msg(j.error || ('Erreur ' + r.status), false); return; }
+    dirty = false; msg('Enregistré ✓ Le site se met à jour pour tout le monde dans les 15 secondes.', true);
+  } catch (e) { msg('Connexion impossible : ' + e.message, false); }
+  finally { $('save').disabled = false; }
+});
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+function logout() { pw = ''; try { sessionStorage.removeItem('mlsx-admin'); } catch (e) {} $('app').hidden = true; $('login').hidden = false; }
+async function enter() {
+  try { D = await fetchData(); } catch (e) { $('lmsg').textContent = 'API indisponible : ' + e.message; return; }
+  $('login').hidden = true; $('app').hidden = false; render();
+}
+$('lf').addEventListener('submit', async e => {
+  e.preventDefault(); pw = $('pw').value; if (!pw) return;
+  // check the password with a harmless request
+  const r = await fetch('/api/agenda', {method:'POST', headers:{'Content-Type':'application/json', 'x-admin-password': pw}, body:'{}'}).catch(() => null);
+  if (r && r.status === 401) { $('lmsg').textContent = 'Mot de passe incorrect.'; return; }
+  try { sessionStorage.setItem('mlsx-admin', pw); } catch (e) {}
+  enter();
+});
+if (pw) enter();
+}
+</script>
+</body>
+</html>

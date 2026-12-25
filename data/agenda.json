@@ -1,0 +1,31 @@
+{
+  "event": {
+    "title": "Les clés de demain",
+    "question": "Is a diploma enough to secure a job?",
+    "date": "2026-12-26",
+    "venue": "INSMAC, Rabat",
+    "start": "12:00",
+    "end": "17:00"
+  },
+  "announcement": "",
+  "parts": [
+    { "id": 1, "title": "Part I — Entering the Experience" },
+    { "id": 2, "title": "Part II — Discovering the Keys" }
+  ],
+  "sessions": [
+    { "id": "s1", "part": 1, "start": "12:00", "end": "13:25", "type": "act", "title": "Check-in & Welcome Activities", "desc": "Participant registration, Vision Board, Board Games, Future Box, and Filming Corner.", "speaker": "" },
+    { "id": "s2", "part": 1, "start": "13:25", "end": "13:45", "type": "brk", "title": "Networking Space", "desc": "Buffet, coffee, and structured participant exchanges.", "speaker": "" },
+    { "id": "s3", "part": 1, "start": "13:45", "end": "13:55", "type": "act", "title": "Seating & Installation", "desc": "Audience entry and settling into the main auditorium.", "speaker": "" },
+    { "id": "s4", "part": 1, "start": "13:55", "end": "14:05", "type": "off", "title": "Official Opening of the Event", "desc": "Quran recitation and Moroccan National Anthem.", "speaker": "" },
+    { "id": "s5", "part": 1, "start": "14:05", "end": "14:15", "type": "act", "title": "Welcoming", "desc": "Welcome address, introduction of guest speakers, and symbolic presentation of the five keys.", "speaker": "" },
+    { "id": "s6", "part": 1, "start": "14:15", "end": "14:25", "type": "act", "title": "Mot du fondateur de Quest NGO", "desc": "Vision de Quest NGO, engagement et perspectives pour la jeunesse marocaine.", "speaker": "" },
+    { "id": "s7", "part": 2, "start": "14:25", "end": "14:50", "type": "spk", "title": "Mr. Kamal Hachoumy", "desc": "De l’éducation à l’emploi : construire les clés de l’avenir de la jeunesse marocaine.", "speaker": "hachoumy" },
+    { "id": "s8", "part": 2, "start": "14:50", "end": "15:15", "type": "spk", "title": "Mr. Salah Eddine Abkari", "desc": "Moroccan Youth Facing Employment: Turning Ambitions into Opportunities.", "speaker": "abkari" },
+    { "id": "s9", "part": 2, "start": "15:15", "end": "15:30", "type": "brk", "title": "Pause musicale", "desc": "", "speaker": "" },
+    { "id": "s10", "part": 2, "start": "15:30", "end": "15:55", "type": "spk", "title": "Mr. Ismail Boushaba", "desc": "Entrepreneurship: Knowledge, Soft Skills and the Qualities of a Leader.", "speaker": "boushaba" },
+    { "id": "s11", "part": 2, "start": "15:55", "end": "16:20", "type": "spk", "title": "Mr. Hicham Attouch", "desc": "Entrepreneurship: From Ideas to Opportunities.", "speaker": "attouch" },
+    { "id": "s12", "part": 2, "start": "16:20", "end": "16:45", "type": "act", "title": "Panel Discussion", "desc": "Moderated discussion on the event theme with guest speakers.", "speaker": "" },
+    { "id": "s13", "part": 2, "start": "16:45", "end": "16:55", "type": "act", "title": "Closing & Next Steps", "desc": "Final wrap-up and gratitude remarks.", "speaker": "" },
+    { "id": "s14", "part": 2, "start": "16:55", "end": "17:00", "type": "act", "title": "Official Group Picture", "desc": "Group photo with attendees, guest speakers, and the organizing committee.", "speaker": "" }
+  ]
+}
