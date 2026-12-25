@@ -18,7 +18,7 @@
     { "id": "s3", "part": 1, "start": "13:45", "end": "13:55", "type": "act", "title": "Seating & Installation", "desc": "Audience entry and settling into the main auditorium.", "speaker": "" },
     { "id": "s4", "part": 1, "start": "13:55", "end": "14:05", "type": "off", "title": "Official Opening of the Event", "desc": "Quran recitation and Moroccan National Anthem.", "speaker": "" },
     { "id": "s5", "part": 1, "start": "14:05", "end": "14:15", "type": "act", "title": "Welcoming", "desc": "Welcome address, introduction of guest speakers, and symbolic presentation of the five keys.", "speaker": "" },
-    { "id": "s6", "part": 1, "start": "14:15", "end": "14:25", "type": "act", "title": "Mot du fondateur de Quest NGO", "desc": "Vision de Quest NGO, engagement et perspectives pour la jeunesse marocaine.", "speaker": "" },
+    { "id": "s6", "part": 1, "start": "14:15", "end": "14:25", "type": "act", "title": "Mot du fondateur de Quest NGO", "desc": "Vision de Quest NGO, engagement et perspectives pour la jeunesse marocaine.", "speaker": "elyazid" },
     { "id": "s7", "part": 2, "start": "14:25", "end": "14:50", "type": "spk", "title": "Mr. Kamal Hachoumy", "desc": "De l’éducation à l’emploi : construire les clés de l’avenir de la jeunesse marocaine.", "speaker": "hachoumy" },
     { "id": "s8", "part": 2, "start": "14:50", "end": "15:15", "type": "spk", "title": "Mr. Salah Eddine Abkari", "desc": "Moroccan Youth Facing Employment: Turning Ambitions into Opportunities.", "speaker": "abkari" },
     { "id": "s9", "part": 2, "start": "15:15", "end": "15:30", "type": "brk", "title": "Pause musicale", "desc": "", "speaker": "" },
