@@ -99,7 +99,7 @@ label{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.04em;text-
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SPK = {'':'—', elyazid:'Elyazid', hachoumy:'Kamal Hachoumy', abkari:'Salah Eddine Abkari', boushaba:'Ismail Boushaba', attouch:'Hicham Attouch'};
+const SPK = {'':'—', elyazid:'ElYazid Alami', hachoumy:'Kamal Hachoumy', abkari:'Salah Eddine Abkari', boushaba:'Ismail Boushaba', attouch:'Hicham Attouch'};
 const TYPES = {act:'Programme', brk:'Pause', off:'Officiel', spk:'Keynote'};
 const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
 const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
